@@ -9,10 +9,10 @@
 # Between releases this carries a -dev suffix naming the NEXT planned release.
 # Change it only via `make bump`, never by hand in a manifest.
 
-MUA_VERSION_YEAR  := 2027
-MUA_VERSION_MONTH := 01
-MUA_VERSION_PATCH := 0
-MUA_VERSION_PRE   := dev
+MUA_VERSION_YEAR  := 
+MUA_VERSION_MONTH := 
+MUA_VERSION_PATCH := 
+MUA_VERSION_PRE   := -help
 
 MUA_VERSION := $(MUA_VERSION_YEAR).$(MUA_VERSION_MONTH).$(MUA_VERSION_PATCH)$(if $(MUA_VERSION_PRE),-$(MUA_VERSION_PRE))
 
