@@ -16,7 +16,7 @@ set -euo pipefail
 ok=$'\033[32m'; warn=$'\033[33m'; err=$'\033[31m'; dim=$'\033[2m'; off=$'\033[0m'
 missing_required=0
 
-head() { printf '\n%s%s%s\n' "$dim" "$1" "$off"; }
+section() { printf '\n%s%s%s\n' "$dim" "$1" "$off"; }
 
 required() {  # required <tool> <what it is for>
   if command -v "$1" >/dev/null 2>&1; then
@@ -39,14 +39,14 @@ printf '%sMUA Engine — toolchain report%s\n' "$dim" "$off"
 printf '  platform   %s %s\n' "$(uname -s)" "$(uname -m)"
 printf '  make       %s\n' "$(make --version | head -1 | awk '{print $NF}')"
 
-head "Required"
+section "Required"
 required git   "version control"
 required make  "build orchestration"
 required cargo "the Rust core"
 required rustc "the Rust core"
 required cmake "the native C/C++/CUDA layer"
 
-head "Optional — each line says what is unavailable without it"
+section "Optional — each line says what is unavailable without it"
 optional nvcc        "CUDA compute backend (portable compute still works)"
 optional glslc       "GLSL shader compilation"
 optional ninja       "faster CMake builds; falls back to Make"
@@ -56,7 +56,7 @@ optional shellcheck  "shell linting in make lint"
 optional age         "decrypting MUAEngine/secrets"
 optional gh          "GitHub operations"
 
-head "Graphics backends"
+section "Graphics backends"
 if [[ -n "${VULKAN_SDK:-}" ]] || command -v glslc >/dev/null 2>&1; then
   printf '  %sok%s    %-14s available\n' "$ok" "$off" "vulkan"
 else
@@ -72,7 +72,7 @@ case "$(uname -s)" in
 esac
 printf '  %sok%s    %-14s always available (headless testing)\n' "$ok" "$off" "null"
 
-head "Rust toolchain"
+section "Rust toolchain"
 if command -v rustc >/dev/null 2>&1; then
   v=$(rustc --version | awk '{print $2}')
   printf '  rustc      %s (minimum 1.83)\n' "$v"
