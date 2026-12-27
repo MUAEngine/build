@@ -20,10 +20,10 @@ pre=""
 IFS=. read -r year month patch <<< "$base"
 
 sed -i.bak \
-  -e "s/^MUA_VERSION_YEAR  := .*/MUA_VERSION_YEAR  := $year/" \
-  -e "s/^MUA_VERSION_MONTH := .*/MUA_VERSION_MONTH := $month/" \
-  -e "s/^MUA_VERSION_PATCH := .*/MUA_VERSION_PATCH := $patch/" \
-  -e "s/^MUA_VERSION_PRE   := .*/MUA_VERSION_PRE   := $pre/" \
+  -e "s/^MUA_VERSION_YEAR  :=.*/MUA_VERSION_YEAR  := $year/" \
+  -e "s/^MUA_VERSION_MONTH :=.*/MUA_VERSION_MONTH := $month/" \
+  -e "s/^MUA_VERSION_PATCH :=.*/MUA_VERSION_PATCH := $patch/" \
+  -e "s/^MUA_VERSION_PRE   :=.*/MUA_VERSION_PRE   := $pre/" \
   "$file"
 rm -f "$file.bak"
 
