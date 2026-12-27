@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Maifee Ul Asad
+#
+# Author: Maifee Ul Asad
+#
+# Crate -> layer. Read by scripts/check-layering.sh, which fails the build on
+# a dependency that points upward. See docs/analysis/04-architecture-overview.md.
+#
+#   L0 native     C/C++/CUDA kernels, vendor glue, the C ABI
+#   L1 platform   window, filesystem, time, threads
+#   L2 core       ECS, jobs, frame graph, assets, math, memory
+#   L3 subsystems render (RHI), compute, audio, input
+#   L4 framework  scene, rendering features, compute passes
+#   L5 tools      editor, asset compiler, profiler viewer
+#
+# crate                 layer
+
+mua-sys                 0
+mua-abi                 0
+mua-platform            1
+mua-math                2
+mua-mem                 2
+mua-core                2
+mua-assets              2
+mua-rhi                 3
+mua-rhi-null            3
+mua-rhi-vulkan          3
+mua-rhi-metal           3
+mua-rhi-d3d12           3
+mua-compute             3
+mua-scene               4
+mua-render              4
+mua-gui                 4
+mua-extensions          4
+mua-editor              5
+mua-assetc              5
