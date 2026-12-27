@@ -24,6 +24,7 @@ mua-mem                 2
 mua-core                2
 mua-assets              2
 mua-asset               2
+mua-profile             2
 mua-rhi                 3
 mua-rhi-null            3
 mua-rhi-vulkan          3
