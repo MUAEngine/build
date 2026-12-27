@@ -33,6 +33,7 @@ mua-rhi-d3d12           3
 mua-compute             3
 mua-scene               4
 mua-render              4
+mua-sprite              4
 mua-gui                 4
 mua-extensions          4
 mua-editor              5
