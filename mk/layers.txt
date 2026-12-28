@@ -39,5 +39,5 @@ mua-sprite              4
 mua-app                 4
 mua-gui                 4
 mua-extensions          4
-mua-editor              5
+mua-editor              5   # editor repo
 mua-assetc              5
