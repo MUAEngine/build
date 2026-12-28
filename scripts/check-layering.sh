@@ -22,8 +22,15 @@ fail=0
 [[ -f "$layers_file" ]] || { printf '  skip  no %s yet\n' "$layers_file"; exit 0; }
 
 declare -A LAYER
-while read -r crate layer; do
+# Three fields, not two: the last variable of a `read` takes the whole rest
+# of the line, so a trailing `# comment` ended up inside the layer number and
+# every arithmetic comparison below failed.
+while read -r crate layer _comment; do
   [[ -z "$crate" || "$crate" == \#* ]] && continue
+  [[ "$layer" =~ ^[0-9]+$ ]] || {
+    printf '  %sFAIL%s  %s: layer %q is not a number\n' "$err" "$off" "$crate" "$layer"
+    exit 1
+  }
   LAYER["$crate"]=$layer
 done < "$layers_file"
 
